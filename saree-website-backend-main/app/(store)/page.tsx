@@ -34,16 +34,20 @@ export default async function HomePage() {
           >
             100% Silk Mark Certified
           </span>
+
           <h1 className="font-display text-5xl sm:text-6xl font-bold leading-[1.05] mb-6">
             Wrap Yourself in Timeless Tradition
           </h1>
+
           <p
             className="max-w-md text-sm leading-relaxed mb-8"
             style={{ color: "var(--store-on-surface-variant)" }}
           >
-            Discover 100% Handwoven Silk &amp; Designer Sarees curated for every celebration.
-            Experience luxury minimalism with authentic Indian heritage.
+            Discover 100% Handwoven Silk &amp; Designer Sarees curated for
+            every celebration. Experience luxury minimalism with authentic
+            Indian heritage.
           </p>
+
           <div className="flex flex-wrap items-center gap-4 mb-8">
             <Link
               href="/shop"
@@ -52,6 +56,7 @@ export default async function HomePage() {
             >
               Shop New Collection
             </Link>
+
             <Link
               href="/shop?category=Bridal"
               className="px-7 py-3 text-xs font-semibold uppercase tracking-wide border"
@@ -60,9 +65,13 @@ export default async function HomePage() {
               Bridal Edit
             </Link>
           </div>
+
           <div
             className="flex flex-wrap gap-x-8 gap-y-2 pt-6 border-t text-xs"
-            style={{ borderColor: "var(--store-outline-variant)", color: "var(--store-on-surface-variant)" }}
+            style={{
+              borderColor: "var(--store-outline-variant)",
+              color: "var(--store-on-surface-variant)",
+            }}
           >
             <span>Free Shipping</span>
             <span>COD Available</span>
@@ -72,7 +81,10 @@ export default async function HomePage() {
 
         <div
           className="relative aspect-[4/5]"
-          style={{ background: "linear-gradient(150deg, var(--store-primary-container), var(--store-primary))" }}
+          style={{
+            background:
+              "linear-gradient(150deg, var(--store-primary-container), var(--store-primary))",
+          }}
         >
           {bestsellers[0]?.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -90,12 +102,14 @@ export default async function HomePage() {
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-center mb-2">
           Curated Collections
         </h2>
+
         <p
           className="text-center text-sm mb-10"
           style={{ color: "var(--store-on-surface-variant)" }}
         >
           Explore our finest weaves, categorized for your discerning taste.
         </p>
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {COLLECTIONS.map((c) => (
             <Link
@@ -106,13 +120,16 @@ export default async function HomePage() {
               <div
                 className="absolute inset-0"
                 style={{
-                  background: "linear-gradient(160deg, var(--store-primary-container), #1c1b1b)",
+                  background:
+                    "linear-gradient(160deg, var(--store-primary-container), #1c1b1b)",
                 }}
               />
+
               <div className="absolute inset-0 flex flex-col justify-end p-5">
                 <p className="font-display text-white text-xl font-semibold leading-tight mb-1">
                   {c.title}
                 </p>
+
                 <span className="text-white text-xs font-semibold uppercase tracking-widest">
                   Explore →
                 </span>
@@ -125,18 +142,28 @@ export default async function HomePage() {
       {/* Bestsellers — live from the database */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-20">
         <div className="flex items-end justify-between mb-8">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold">Bestsellers</h2>
-          <Link href="/shop" className="text-xs font-semibold uppercase tracking-widest hover:opacity-70">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold">
+            Bestsellers
+          </h2>
+
+          <Link
+            href="/shop"
+            className="text-xs font-semibold uppercase tracking-widest hover:opacity-70"
+          >
             View All →
           </Link>
         </div>
+
         {bestsellers.length === 0 ? (
-          <p style={{ color: "var(--store-on-surface-variant)" }} className="text-sm">
+          <p
+            style={{ color: "var(--store-on-surface-variant)" }}
+            className="text-sm"
+          >
             No sarees added yet — add your first one from the admin dashboard.
           </p>
         ) : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {bestsellers.map((s) => (
+            {bestsellers.map((s: (typeof bestsellers)[number]) => (
               <ProductCard key={s.id} saree={s} />
             ))}
           </div>
