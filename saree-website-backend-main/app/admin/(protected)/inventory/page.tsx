@@ -28,6 +28,7 @@ export default async function InventoryPage() {
         stock: "asc",
       },
     });
+
     sarees = data;
   } catch (error) {
     console.error("Failed to fetch inventory:", error);
@@ -37,13 +38,20 @@ export default async function InventoryPage() {
     <div className="p-8 max-w-7xl mx-auto text-black">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Inventory Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Inventory Management
+          </h1>
+
           <p className="text-sm text-gray-400 mt-1">
             Real-time stock tracking and saree availability.
           </p>
         </div>
+
         <div className="bg-gray-800 px-4 py-2 rounded-lg border border-gray-700 text-sm text-gray-300">
-          Total Saree Styles: <span className="font-semibold text-rose-400">{sarees.length}</span>
+          Total Saree Styles:{" "}
+          <span className="font-semibold text-rose-400">
+            {sarees.length}
+          </span>
         </div>
       </div>
 
@@ -58,20 +66,39 @@ export default async function InventoryPage() {
               <th className="py-3 px-6 text-right">Availability</th>
             </tr>
           </thead>
+
           <tbody className="divide-y divide-gray-800">
             {sarees.length === 0 ? (
               <tr>
-                <td colSpan={5} className="py-8 text-center text-gray-500">
+                <td
+                  colSpan={5}
+                  className="py-8 text-center text-gray-500"
+                >
                   No sarees found in database. Add items from the Products tab.
                 </td>
               </tr>
             ) : (
-              sarees.map((item) => (
-                <tr key={item.id} className="hover:bg-gray-800/50 transition-colors">
-                  <td className="py-4 px-6 font-medium text-gray-200">{item.name}</td>
-                  <td className="py-4 px-6 text-gray-400">{item.category || "General"}</td>
-                  <td className="py-4 px-6 font-semibold text-rose-400">₹{item.price}</td>
-                  <td className="py-4 px-6 text-center font-semibold">{item.stock} pcs</td>
+              sarees.map((item: (typeof sarees)[number]) => (
+                <tr
+                  key={item.id}
+                  className="hover:bg-gray-800/50 transition-colors"
+                >
+                  <td className="py-4 px-6 font-medium text-gray-200">
+                    {item.name}
+                  </td>
+
+                  <td className="py-4 px-6 text-gray-400">
+                    {item.category || "General"}
+                  </td>
+
+                  <td className="py-4 px-6 font-semibold text-rose-400">
+                    ₹{item.price}
+                  </td>
+
+                  <td className="py-4 px-6 text-center font-semibold">
+                    {item.stock} pcs
+                  </td>
+
                   <td className="py-4 px-6 text-right">
                     {item.stock <= 0 ? (
                       <span className="text-xs text-red-400 bg-red-950/60 px-2.5 py-1 rounded-full border border-red-800">
