@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* 4S Fashion "Heritage Elegance" storefront design tokens — sourced from
+     the approved Stitch export (see DESIGN.md in the design handoff). */
+  --store-primary: #490003;
+  --store-primary-container: #6b1110;
+  --store-on-primary-container: #f5786d;
+  --store-secondary: #735c00;
+  --store-secondary-container: #fed65b;
+  --store-surface: #fcf9f8;
+  --store-surface-dim: #dcd9d9;
+  --store-surface-container-lowest: #ffffff;
+  --store-surface-container-low: #f6f3f2;
+  --store-surface-container: #f0eded;
+  --store-surface-container-high: #eae7e7;
+  --store-on-surface: #1c1b1b;
+  --store-on-surface-variant: #57423f;
+  --store-outline: #8a716e;
+  --store-outline-variant: #ddc0bc;
+  --store-error: #ba1a1a;
+  --store-error-container: #ffdad6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Storefront palette exposed as Tailwind utilities: bg-store-primary, etc. */
+  --color-store-primary: var(--store-primary);
+  --color-store-primary-container: var(--store-primary-container);
+  --color-store-on-primary-container: var(--store-on-primary-container);
+  --color-store-secondary: var(--store-secondary);
+  --color-store-secondary-container: var(--store-secondary-container);
+  --color-store-surface: var(--store-surface);
+  --color-store-surface-dim: var(--store-surface-dim);
+  --color-store-surface-container-lowest: var(--store-surface-container-lowest);
+  --color-store-surface-container-low: var(--store-surface-container-low);
+  --color-store-surface-container: var(--store-surface-container);
+  --color-store-surface-container-high: var(--store-surface-container-high);
+  --color-store-on-surface: var(--store-on-surface);
+  --color-store-on-surface-variant: var(--store-on-surface-variant);
+  --color-store-outline: var(--store-outline);
+  --color-store-outline-variant: var(--store-outline-variant);
+  --color-store-error: var(--store-error);
+  --color-store-error-container: var(--store-error-container);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-store-sans: "Inter", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-store-sans {
+  font-family: var(--font-store-sans);
+}

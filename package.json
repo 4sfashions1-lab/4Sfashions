@@ -1,0 +1,10 @@
+{
+  "name": "4s-fashion-connected",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix saree-website-backend-main run dev",
+    "build": "npm --prefix saree-website-backend-main run build",
+    "start": "npm --prefix saree-website-backend-main run start",
+    "lint": "npm --prefix saree-website-backend-main run lint"
+  }
+}

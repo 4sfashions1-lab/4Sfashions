@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+model Saree {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Float
+  category    String
+  stock       Int
+  color       String
+  imageUrl    String? // Add this line
+  createdAt   DateTime @default(now())
+  orders      Order[]
+}
+
+enum OrderStatus {
+  PENDING
+  SHIPPED
+  DELIVERED
+  RETURNED
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  customerName String
+  quantity     Int
+  totalPrice   Float
+  orderDate    DateTime    @default(now())
+  status       OrderStatus @default(PENDING)
+  sareeId      String
+  saree        Saree       @relation(fields: [sareeId], references: [id])
+}
